@@ -21,9 +21,9 @@ public static class ReadOnlySpanTypesExtension
         if (len == 0)
             return 0;
 
-        var hash = unchecked((int)2166136261);
+        int hash = unchecked((int)2166136261 * 16777619) ^ RuntimeHelpers.GetHashCode(types[0]);
 
-        for (var i = 0; i < len; i++)
+        for (var i = 1; i < len; i++)
             hash = unchecked((hash * 16777619) ^ RuntimeHelpers.GetHashCode(types[i]));
 
         return hash;
